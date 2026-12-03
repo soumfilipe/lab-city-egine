@@ -196,7 +196,13 @@ function simular(catOrig, opts = {}) {
   const papelEss = p => p === 'essencial' || p === 'assinatura';
   const porCap = p => p === 'manutencao' || p === 'assinatura';
 
+  // razão do dinheiro (auditoria): soma de todos os saldos da cidade (caixas, prefeitura, menos o saldo dos financiamentos imobiliários).
+  // Transferências entre contas da cidade e o crédito (saldo negativo) não mudam essa soma; só fluxos com o mundo de fora mudam.
+  const RZ = opts.auditoria ? { M() { let m = pref; for (const x of ats) m += x.caixa - (x.hip || 0); return m; }, comeca() { this.ult = this.M(); this.passo = 'início'; this.dia = {}; this.fora = {}; this.motivos = {}; },
+    ext(v, motivo) { this.fora[this.passo] = (this.fora[this.passo] || 0) + v; this.motivos[motivo] = (this.motivos[motivo] || 0) + v; },
+    marca(p) { const m = this.M(); this.dia[this.passo] = (this.dia[this.passo] || 0) + m - this.ult; this.ult = m; this.passo = p; } } : null;
   for (let d = 1 - B; d <= T; d++) {
+    if (RZ) RZ.comeca();
     // taxa básica: a do catálogo, ou a de uma política de banco central em vigor (a última vale)
     taxaB = +(R.taxaBasica || 0); for (const m of mods) if (m.tipo === 'taxaBasica' && Math.max(d, 1) >= +m.inicio && (!m.fim || Math.max(d, 1) <= +m.fim)) taxaB = +m.valor;
     if (bancos.length) {
@@ -210,6 +216,7 @@ function simular(catOrig, opts = {}) {
       if (x && x.a.categoria === 'empresa' && +m.valor > 0) { const giro = +(m.capitalGiro ?? 0.3) * +m.valor * (+x.a.custoExpansao || 0); x.caixa += giro; pref -= giro; gs('desenvolvimento', giro); H.eventos.push({ dia: d, nome: `${m.nome}: obra de fomento e capital de giro`, alvo: x.a.nome }); if (abrirObra(x, +m.valor, d, m.nome, true)) continue; }
       if (x && !abrirObra(x, +m.valor, d, m.nome)) { x.cap += +m.valor; const c = +m.valor * (+x.a.custoExpansao || 0); pref -= c; gs(x.a.secretaria || 'infraestrutura', c); pagarTrabalho(c); H.eventos.push({ dia: d, nome: m.nome, alvo: x.a.nome }); }
     }
+    if (RZ) RZ.marca('1');
     // 1. avaliação das receitas aos preços de ontem e migração gradual para a melhor
     for (const x of ats) {
       const a = x.a, sub = modVal('subsidio', a.id, d), iptuU = +(R.iptu || 0) * +(a.imoveis || 0);
@@ -253,6 +260,7 @@ function simular(catOrig, opts = {}) {
     { const fam = ats.filter(y => y.a.categoria === 'familia' && y.cap > 0 && y.rendaPc != null).map(y => [y.rendaPc, y.cap]).sort((p, q) => p[0] - q[0]); const tc = fam.reduce((t, f) => t + f[1], 0), tr = fam.reduce((t, f) => t + f[0] * f[1], 0);
       let acc = 0, area = 0; for (const [r, c] of fam) { const a0 = acc; acc += r * c; area += c * (a0 + acc) / 2; } desigualdade = tc > 0 && tr > 0 ? clamp(1 - 2 * area / (tc * tr), 0, 1) : 0;
       let des = 0, tot = 0; for (const g of lab) { des += somaCap(celD[g] || []); tot += somaCap(celD[g] || []) + somaCap(celE[g] || []); } desempregoGeral = tot > 0 ? des / tot : 0; }
+    if (RZ) RZ.marca('1c');
     // 1c. incorporação: a cada ciclo, a incorporadora decide lançar unidades se o preço esperado cobre terreno + obra + juros com margem e há terreno no plano diretor
     if (bImov && INC.ativo !== false) {
       if (lotesUsados < 0) { lotesUsados = unidadesFormais() + Math.max(0, estoque[bImov]); if (!zoneamento) zoneamento = lotesUsados * 1.1; }
@@ -288,10 +296,12 @@ function simular(catOrig, opts = {}) {
         if (nI + nE > 0) { x.mix = {}; if (nE > 0) x.mix[rE.id] = nE / (nI + nE); if (nI > 0) x.mix[rI.id] = nI / (nI + nE); }
       }
     }
+    if (RZ) RZ.marca('2');
     // 2. plano: empresas produzem sob encomenda; famílias e serviços públicos usam a capacidade
     const capBem = {};
     for (const x of ats) if (x.a.categoria !== 'familia') for (const [rid, sh] of Object.entries(x.mix)) { const r = recs[rid]; if (r && r.produz) capBem[r.produz] = (capBem[r.produz] || 0) + x.cap * sh * +r.qtdProduzida; }
     const pedidos = {}; cat.bens.forEach(b => pedidos[b.id] = 0);
+    if (RZ) RZ.marca('2a');
     // 2a. plano de cada parte (receita) antes do orçamento
     for (const x of ats) {
       const a = x.a; x.partes = []; x.cE = 0; x.cO = 0;
@@ -322,6 +332,7 @@ function simular(catOrig, opts = {}) {
       if (lrfRazao >= 1) { aust = 0; salPub = clamp(1 - (lrfRazao - 1) * 5, +(L.pisoSalarios ?? 0.3), 1); } else salPub = 1; }
     else aust = R.limiteDivida > 0 && pref < 0 ? clamp(1 + pref / +R.limiteDivida, 0.2, 1) : 1;
     for (const x of ats) if (x.a.categoria === 'publico') x.fEpub = Math.min(aust, austDe(x.a.secretaria));
+    if (RZ) RZ.marca('2b');
     // 2b. orçamento das famílias: essenciais primeiro (inclusive dos dependentes), depois manutenção e opcionais
     const sustenta = id => ats.filter(y => (y.a.dependeDe || []).includes(id));
     const fatia = (y, x) => { const tot = y.a.dependeDe.map(id => porId[id]?.cap || 0).reduce((t, v) => t + v, 0); return tot ? x.cap / tot : 0; };
@@ -353,6 +364,7 @@ function simular(catOrig, opts = {}) {
     }
     // custo de vida: essenciais por pessoa, na média dos grupos que trabalham
     { let t = 0, w = 0; for (const x of ats) if (x.a.categoria === 'familia' && !(x.a.dependeDe || []).length && x.cap > 0 && x.partes.some(p => p.r.produz)) { t += x.cE; w += x.cap; } custoVida = w ? t / w : custoVida; if (!custoVidaRef && custoVida) custoVidaRef = custoVida; }
+    if (RZ) RZ.marca('2c');
     // 2c. pedidos ao mercado
     for (const x of ats) {
       const fE = x.fE, fO = x.fO; x.fO = Math.min(1, fO); x.util = 0; x.pede = [];
@@ -367,6 +379,7 @@ function simular(catOrig, opts = {}) {
         }
       }
     }
+    if (RZ) RZ.marca("2c'");
     // 2c'. obras em andamento encomendam obra, máquinas e imóveis num ritmo (obra pública em austeridade anda mais devagar ou para)
     for (const x of ats) for (const o of x.obras || []) {
       if (o.inicio > d) continue;
@@ -376,6 +389,7 @@ function simular(catOrig, opts = {}) {
       if (o.publica && ritmo < 0.5 && !o.parada) { o.parada = true; H.eventos.push({ dia: d, nome: `Obra parada por falta de verba: ${o.nome}`, alvo: x.a.nome }); } else if (ritmo >= 0.5) o.parada = false;
       for (const [g, r] of Object.entries(o.rest)) { if (r <= 1e-9) continue; const q = Math.min(r, o.total[g] / Math.max(1, +(CC.ritmoDias ?? 30))) * (ritmo < 0.5 ? 0 : ritmo); if (q > 0) { x.pede.push({ p: null, i: { bem: g, papel: 'obra' }, q, cheio: q, obra: o }); pedidos[g] += q; } }
     }
+    if (RZ) RZ.marca('2d');
     // 2d. exportação: compradores de fora pedem quando o preço de lá, menos o frete, paga mais que o daqui (até o tamanho do mercado de fora)
     usoHoje = {}; usoDir = {}; const expHoje = {}; let subExp = 0, tarifasDia = 0, valorImp = 0, valorExp = 0, turismoDia = 0;
     for (const b of trad) {
@@ -397,11 +411,13 @@ function simular(catOrig, opts = {}) {
       const got = ocupar(rs.filter(r => r.net > cu), expQ[g], g), q = got.reduce((t, x) => t + x.q, 0);
       if (q > 0) { pedidos[g] += q; expHoje[g] = { q, net: got.reduce((t, x) => t + x.q * x.r.net, 0) / q, sub }; }
     }
+    if (RZ) RZ.marca('2e');
     // 2e. manutenção urbana: ruas, saneamento e iluminação crescem com o que foi construído (capacidade de empresas, serviços e infraestrutura) e com a população
     const CU = R.custoUrbano || {}, bemU = CU.bem && bens[CU.bem] ? CU.bem : null;
     const areaUrb = ats.reduce((t, x) => t + (x.a.categoria === 'empresa' || x.a.categoria === 'publico' ? x.cap * +(x.a.pesoUrbano ?? 1) : x.a.categoria === 'familia' ? x.cap * +(CU.pesoHabitante ?? 0.3) : 0), 0);
     const fundU = Math.min(aust, austDe('infraestrutura')); // em austeridade a prefeitura paga só uma parte
     urbPed = bemU ? areaUrb * +(CU.bemPorArea || 0) * fundU : 0; if (bemU) pedidos[bemU] += urbPed;
+    if (RZ) RZ.marca('3');
     // 3. mercados: oferta = estoque (com perda) + produção de ontem
     const fill = {}, vendido = {}, demanda = {}, perdaQ = {}, est0 = {}, ofForm = {}, vendForm = {};
     for (const b of cat.bens) {
@@ -420,11 +436,13 @@ function simular(catOrig, opts = {}) {
       if (qe) expHoje[g].feito = ve;
       fill[g] = pl > 0 ? vl / pl : 1; fillAnt[g] = fill[g]; if (DISP && !lab.has(g)) fillEsp[g] = (fillEsp[g] ?? fill[g]) + (fill[g] - (fillEsp[g] ?? fill[g])) / DISP; vendido[g] = v; demanda[g] = pedidos[g]; estoque[g] = of - v;
     }
+    if (RZ) RZ.marca('3a');
     // 3a. o que foi exportado: os produtores recebem o preço de lá, menos o frete (o dinheiro vem de fora)
     for (const [g, e] of Object.entries(expHoje)) {
-      const q = e.feito || 0; if (e.turismo) turismoDia += q * e.net; else valorExp += q * (e.net - e.sub);
+      const q = e.feito || 0; if (e.turismo) turismoDia += q * e.net; else valorExp += q * (e.net - e.sub); if (RZ) RZ.ext(e.turismo ? q * e.net : q * (e.net - e.sub), e.turismo ? 'turismo' : 'exportacao');
       subExp += e.sub * q;
     }
+    if (RZ) RZ.marca('3b');
     // 3b. trabalho com vínculo: cada empregador recebe o trabalho dos próprios empregados (a produtividade de hoje é a de quem está empregado)
     if (EMP) for (const g of lab) {
       for (const x of empregadores) x.precisa[g] = 0;
@@ -438,6 +456,7 @@ function simular(catOrig, opts = {}) {
       fill[g] = ped > 0 ? v / ped : 1; if (DISP) fillEsp[g] = (fillEsp[g] ?? fill[g]) + (fill[g] - (fillEsp[g] ?? fill[g])) / DISP; vendido[g] = v; demanda[g] = ped; estoque[g] = 0;
     }
     empIni = true;
+    if (RZ) RZ.marca('4');
     // 4. receitas das vendas, repartidas por quem produziu ontem; o exportado é pago ao preço de lá
     // o importado é fornecedor de reserva e o seu estoque é dele: só vende o que a produção (e o estoque) local não cobriu
     let impostoDia = 0, impostoFora = 0, issDia = 0, icmsDia = 0;
@@ -463,20 +482,31 @@ function simular(catOrig, opts = {}) {
         for (const x of ativos) { const q = Math.min(resta * w(x) / tw, x.prodOntem[g] - vend.get(x)); vend.set(x, vend.get(x) + q); us += q; } resta -= us; ativos = ativos.filter(x => x.prodOntem[g] - vend.get(x) > 1e-9); }
       const extra = p.rLoc - p.vLoc * preco[g]; p.pesos = new Map(prs.map(x => [x, vend.get(x) * preco[g] + extra * x.prodOntem[g] / p.loc]));
     }
+    const distrib = {}; // quanto da receita de cada bem chegou a alguém (para achar o que se venderia sem dono)
     for (const x of ats) {
       x.receitaDia = 0;
       // serviços pagam imposto municipal (ISS); mercadorias pagam imposto estadual (ICMS), de que uma cota-parte volta à cidade
       const cobra = (g, fat) => { if (bens[g].isentoVendas) { x.receitaDia += fat; return; } const sv = !!bens[g].servico, imp = fat * (sv ? +(R.impostoServicos ?? R.imposto) : +R.imposto), mun = sv ? imp : imp * +(R.cotaParteICMS ?? 1);
-        impostoDia += mun; impostoFora += imp - mun; if (sv) issDia += imp; else icmsDia += imp; x.receitaDia += fat - imp; };
+        impostoDia += mun; impostoFora += imp - mun; if (RZ) RZ.ext(-(imp - mun), 'icmsEstado'); if (sv) issDia += imp; else icmsDia += imp; x.receitaDia += fat - imp; };
       if (x === importador) { for (const [g, p] of Object.entries(partilha)) if (p.rImp > 0) cobra(g, p.rImp); continue; }
       for (const [g, q] of Object.entries(x.prodOntem)) {
         const p = partilha[g]; if (!(q > 0) || !p || !(p.loc > 0)) continue;
         // quem tem prioridade (acha cliente mais rápido) vende primeiro quando sobra oferta; inadimplência: parte não é paga
         let fat = p.rLoc * q / p.loc;
         if (p.pesos) fat = p.pesos.get(x) ?? fat;
+        distrib[g] = (distrib[g] || 0) + fat;
         const inad = +(x.a.inadimplencia || 0); if (inad > 0) { devolve[g] = (devolve[g] || 0) + fat * inad; fat *= 1 - inad; }
         cobra(g, fat);
       }
+    }
+    // venda de estoque sem produtor de ontem (estoque inicial, imóveis prontos, produção parada): o dinheiro vai para quem tem a receita do bem, pela capacidade; sem ninguém, para o comércio exterior
+    for (const [g, p] of Object.entries(partilha)) {
+      const sobra = p.rLoc - (distrib[g] || 0); if (!(sobra > 1e-9)) continue;
+      let donos = ats.filter(y => y !== importador && y.a.categoria !== 'familia' && y.cap > 0 && (y.a.receitas || []).some(rid => recs[rid]?.produz === g));
+      if (!donos.length && importador) donos = [importador]; if (!donos.length) continue;
+      const tc = donos.reduce((t, y) => t + Math.max(y.cap, 1e-9), 0), sv = !!bens[g].servico, isento = !!bens[g].isentoVendas;
+      for (const y of donos) { const fat = sobra * Math.max(y.cap, 1e-9) / tc, imp = isento ? 0 : fat * (sv ? +(R.impostoServicos ?? R.imposto) : +R.imposto), mun = sv ? imp : imp * +(R.cotaParteICMS ?? 1);
+        impostoDia += mun; impostoFora += imp - mun; if (RZ) RZ.ext(-(imp - mun), 'icmsEstado'); if (!isento) { if (sv) issDia += imp; else icmsDia += imp; } y.receitaDia += fat - imp; }
     }
     // o que não foi pago (inadimplência) e o aluguel informal ficam com quem consome o bem
     for (const g of new Set([...Object.keys(devolve), ...(bAlug && partilha[bAlug]?.rInf ? [bAlug] : [])])) {
@@ -484,12 +514,14 @@ function simular(catOrig, opts = {}) {
       const cons = ats.filter(y => y.a.categoria === 'familia' && y.pede.some(e => e.i.bem === g)), tq = cons.reduce((t, y) => t + y.pede.reduce((s, e) => s + (e.i.bem === g ? e.q : 0), 0), 0);
       if (tq > 0) for (const y of cons) { const p = v * y.pede.reduce((s, e) => s + (e.i.bem === g ? e.q : 0), 0) / tq; y.caixa += p; y.rendaDia += p; }
     }
+    if (RZ) RZ.marca('4b');
     // 4b. folha de pagamento: cada empregador paga o salário de contrato a todos os seus empregados (mesmo ociosos); a folha de cada área é dividida entre os grupos empregados
     if (EMP) {
       const folhaG = {}; for (const g of lab) folhaG[g] = 0;
       for (const x of empregadores) { x.folha = 0; for (const g of lab) { const v = (x.vinc[g] || 0) * upp[g] * (x.sal[g] || 0) * (x.a.categoria === 'publico' ? salPub : 1); x.folha += v; folhaG[g] += v; } }
       for (const g of lab) { const PE = somaCap(celE[g]); if (!(PE > 0)) continue; for (const x of celE[g]) { const fat = folhaG[g] * x.cap / PE, imp = bens[g].isentoVendas ? 0 : fat * +R.imposto; impostoDia += imp; x.receitaDia += fat - imp; } }
     }
+    if (RZ) RZ.marca('5');
     // 5. atividade real, gastos, produção de hoje
     const prodHoje = {}; cat.bens.forEach(b => prodHoje[b.id] = 0);
     let gastoPolitico = 0, seguroDia = 0, previdenciaDia = 0;
@@ -517,7 +549,7 @@ function simular(catOrig, opts = {}) {
       }
       // transferências da prefeitura sofrem com a austeridade; as de fora (previdência, por exemplo) não passam pelo caixa dela
       const aA = Math.min(aust, austDe('assistencia')), aD = Math.min(aust, austDe('desenvolvimento')), trExt = modVal('transferencia', a.id, d, true) * x.cap, sub = modVal('subsidio', a.id, d) * ativT * aD, tr = modVal('transferencia', a.id, d, false) * x.cap * aA + trExt;
-      gastoPolitico += sub + tr - trExt; previdenciaDia += trExt; gs('desenvolvimento', sub); gs('assistencia', tr - trExt);
+      gastoPolitico += sub + tr - trExt; previdenciaDia += trExt; if (RZ) RZ.ext(trExt, 'transferenciaExterna'); gs('desenvolvimento', sub); gs('assistencia', tr - trExt);
       // seguro-desemprego — quem ofereceu trabalho e não vendeu recebe uma fração do custo de vida, paga pela prefeitura
       let seg = 0;
       if (EMP) { if (a.vinculo === 'D') { seg = +(R.seguroDesemprego || 0) * custoVida * x.cap * Math.min(aust, austDe('assistencia')); gs('assistencia', seg); } }
@@ -538,6 +570,7 @@ function simular(catOrig, opts = {}) {
         x.caixa += entra; dep.forEach(y => y.caixa -= gasto * (tot ? y.cap / tot : 1 / dep.length));
       } else x.caixa += entra - gasto;
     }
+    if (RZ) RZ.marca('5b');
     // 5b. importação: o comércio exterior encomenda quando o preço daqui passa do custo de trazer (preço de lá + frete + tarifa) com margem; chega depois do prazo
     const impHoje = {}; const paridade = {}, livreImp = {}; sentido = 'entrada';
     if (importador) {
@@ -567,7 +600,7 @@ function simular(catOrig, opts = {}) {
         const got = ocupar(rs, Math.min(impQ[g], qMax), g), obtido = got.reduce((t, x) => t + x.q, 0);
         livreImp[g] = rs.length > 0 && obtido >= 0.95 * impQ[g] && (cong[rs[0].m.id] || 0) < 0.5; // a importação não está travada por logística nem por dinheiro
         for (const { r, q } of got) {
-          const pago = q * r.custo, t = q * r.tar; importador.caixa -= pago + t; pref += t; tarifasDia += t; valorImp += pago;
+          const pago = q * r.custo, t = q * r.tar; importador.caixa -= pago + t; pref += t; tarifasDia += t; valorImp += pago; if (RZ) RZ.ext(-pago, 'importacao');
           pipeline.push({ dia: d + r.prazo, g, q, cu: r.custo + r.tar }); impHoje[g] = (impHoje[g] || 0) + q;
         }
       }
@@ -581,6 +614,7 @@ function simular(catOrig, opts = {}) {
     // sobrepreço das obras públicas: fica com quem produziu a obra
     if (sobreprecoDia > 0 && bObra) { const pr = ats.filter(y => (y.prodHoje[bObra] || 0) > 0), tq = pr.reduce((t, y) => t + y.prodHoje[bObra], 0); if (tq > 0) for (const y of pr) y.caixa += sobreprecoDia * y.prodHoje[bObra] / tq; }
     const sobreprecoHoje = sobreprecoDia; sobreprecoDia = 0;
+    if (RZ) RZ.marca('6');
     // 6. finanças públicas: impostos, IPTU, dividendos, IR e patrimônio
     let iptuDia = 0;
     for (const x of ats) { const v = +(R.iptu || 0) * +(x.a.imoveis || 0) * x.cap; if (!v || x.a.categoria === 'publico') continue; iptuDia += v; x.caixa -= v; }
@@ -604,9 +638,9 @@ function simular(catOrig, opts = {}) {
     { const popT = ats.reduce((t, x) => t + (x.a.categoria === 'familia' ? x.cap : 0), 0);
       if (corteFPM && d > corteFPM.fim) corteFPM = null;
       if (!corteFPM && rnd() < +(R.probCorteFPM || 0)) { corteFPM = { f: 0.6 + 0.3 * rnd(), fim: d + 60 + Math.floor(120 * rnd()) }; H.eventos.push({ dia: d, nome: `Corte no fundo de participação (−${Math.round((1 - corteFPM.f) * 100)}%)`, alvo: 'Prefeitura' }); }
-      fin.fpm = +(R.fpmPorHabitante || 0) * popT * (corteFPM ? corteFPM.f : 1); pref += fin.fpm;
+      fin.fpm = +(R.fpmPorHabitante || 0) * popT * (corteFPM ? corteFPM.f : 1); pref += fin.fpm; if (RZ) RZ.ext(fin.fpm, 'fpm');
       // transferências vinculadas (saúde, educação): vão direto para o fundo da secretaria
-      fin.transfVinc = 0; transfSec = {}; for (const t of R.transferenciasVinculadas || []) { const v = +(t.porHabitante || 0) * popT; pref += v; fin.transfVinc += v; transfSec[secDe(t.secretaria)] = (transfSec[secDe(t.secretaria)] || 0) + v; } }
+      fin.transfVinc = 0; transfSec = {}; for (const t of R.transferenciasVinculadas || []) { const v = +(t.porHabitante || 0) * popT; pref += v; fin.transfVinc += v; if (RZ) RZ.ext(v, 'transfVinculada'); transfSec[secDe(t.secretaria)] = (transfSec[secDe(t.secretaria)] || 0) + v; } }
     // regra fiscal: a prefeitura guarda uma reserva (dias de despesa); acima dela, uma parte da sobra vai por dia para o destino escolhido
     despesaMedia = despesaMedia ? 0.98 * despesaMedia + 0.02 * (gastoPublico + gastoPolitico + seguroDia + urbDia) : gastoPublico + gastoPolitico + seguroDia + urbDia;
     fin.investimentoAuto = 0; fin.devolucao = 0;
@@ -628,7 +662,7 @@ function simular(catOrig, opts = {}) {
       const donos = [].concat(x.a.dono).map(id => porId[id]).filter(Boolean), tc = donos.reduce((t, y) => t + y.cap, 0); if (!donos.length || !tc) continue;
       const reserva = x.a.categoria === 'banco' ? 1.5 * +(x.a.capitalMinimo || 0) * Math.max(1, x.emprestado || 0) + +(x.a.caixaInicial || 0) : x.a.categoria === 'comercio' ? +(x.a.caixaInicial || 0) : +(R.reservaEmpresasDias ?? 3) * Math.max(x.gastoDia || 0, x.gastoMed || 0); // capital de giro antes de distribuir lucro
       const v = Math.max(0, x.caixa - reserva) * +(R.dividendos || 0), t = v * +(R.impostoDividendos || 0);
-      x.caixa -= v; fin.dividendos += t; if (!R.impostosFederaisNaCidade) federalDia += t; else pref += t;
+      x.caixa -= v; fin.dividendos += t; if (!R.impostosFederaisNaCidade) { federalDia += t; if (RZ) RZ.ext(-t, 'federal'); } else pref += t;
       for (const dono of donos) { const p = (v - t) * dono.cap / tc; dono.caixa += p; dono.receitaOntem += p; dono.rendaDia += p; }
     }
     // cesta de fora: as famílias gastam uma parte da renda em bens que a cidade não produz (roupa, eletrônicos, combustível...); o ICMS e a margem do varejo ficam, o resto sai da cidade
@@ -636,9 +670,9 @@ function simular(catOrig, opts = {}) {
     { const CI = R.cestaImportada; if (CI && +CI.fracao > 0) { const mgV = +(CI.margemVarejo ?? 0.25), tr = +(CI.trabalhoVarejo ?? 0.5);
       for (const x of ats) { if (x.a.categoria !== 'familia' || x.cap <= 0) continue; const v = Math.min(Math.max(0, x.rendaDia) * +CI.fracao, Math.max(0, x.caixa)); if (!(v > 0)) continue;
         x.caixa -= v; cestaDia += v; const imp = v * +R.imposto, mun = imp * +(R.cotaParteICMS ?? 1), marg = (v - imp) * mgV;
-        impostoDia += mun; impostoFora += imp - mun; icmsDia += imp; pref += mun; fin.vendas += mun;
+        impostoDia += mun; impostoFora += imp - mun; if (RZ) RZ.ext(-(imp - mun), 'icmsEstado'); icmsDia += imp; pref += mun; fin.vendas += mun;
         pagarTrabalho(marg * tr); if (importador) importador.caixa += marg * (1 - tr); else pagarTrabalho(marg * (1 - tr));
-        valorImp += v - imp - marg; } }
+        valorImp += v - imp - marg; if (RZ) RZ.ext(-(v - imp - marg), 'cesta'); } }
       fin.cesta = cestaDia; }
     const faixas = (R.faixasIR || []).slice().sort((p, q) => (p.ate ?? Infinity) - (q.ate ?? Infinity));
     for (const x of ats) {
@@ -647,8 +681,9 @@ function simular(catOrig, opts = {}) {
       for (const f of faixas) { const teto = f.ate ?? Infinity; if (pc > piso) ir += (Math.min(pc, teto) - piso) * +f.aliquota; piso = teto; }
       const lim = R.patrimonioLimite == null ? Infinity : +R.patrimonioLimite, pat = Math.max(0, x.caixa / x.cap - lim) * +(R.patrimonioAliquota || 0);
       x.rendaPc = pc;
-      const t = (ir + pat) * x.cap; x.caixa -= t; if (!R.impostosFederaisNaCidade) federalDia += t; else pref += t; fin.renda += ir * x.cap; fin.patrimonio += pat * x.cap; x.rendaDia = 0;
+      const t = (ir + pat) * x.cap; x.caixa -= t; if (!R.impostosFederaisNaCidade) { federalDia += t; if (RZ) RZ.ext(-t, 'federal'); } else pref += t; fin.renda += ir * x.cap; fin.patrimonio += pat * x.cap; x.rendaDia = 0;
     }
+    if (RZ) RZ.marca('6b');
     // 6b. juros: depósitos rendem, dívidas pagam; o resultado é dos bancos
     let perdas = 0;
     const perdaBancaria = v => { perdas += v; };
@@ -674,6 +709,7 @@ function simular(catOrig, opts = {}) {
       fin.jurosRecebidos = recebe; fin.jurosPagos = paga; for (const b of bancos) { b.emprestado = emprestado * parte.emp[b.a.id]; b.resultado = recebe * parte.emp[b.a.id] - paga * parte.dep[b.a.id]; }
       fin.juros = 0;
     }
+    if (RZ) RZ.marca('7');
     // 7. eventos, com condição opcional (só para quem usa uma receita ou consome um bem)
     for (const e of cat.eventos || []) {
       for (const x of ats) {
@@ -685,11 +721,12 @@ function simular(catOrig, opts = {}) {
         let pe = +e.probabilidade * (e.agravadoPorDesigualdade ? 1 + +(R.crime?.pesoDesigualdade ?? 3) * desigualdade + +(R.crime?.pesoDesemprego ?? 2) * desempregoGeral : 1); if (e.mitigadoPor && bens[e.mitigadoPor.bem]) { const popT = ats.reduce((t, y) => t + (y.a.categoria === 'familia' ? y.cap : 0), 0), cob = clamp((prodOntem[e.mitigadoPor.bem] || 0) / Math.max(1e-9, popT * +(e.mitigadoPor.porHabitante || 0.05)), 0, 1); pe *= 1 - +(e.mitigadoPor.reducao ?? 0.8) * cob; }
         if (rnd() < pe) {
           if (e.efeito === 'capital') x.cap *= 1 - +e.valor * exp;
-          else { const c = +e.valor * x.cap * exp; if (x.a.categoria === 'publico') { pref -= c; gs(x.a.secretaria, c); } else x.caixa -= c; }
+          else { const c = +e.valor * x.cap * exp; if (x.a.categoria === 'publico') { pref -= c; gs(x.a.secretaria, c); } else x.caixa -= c; if (RZ) RZ.ext(-c, 'eventos'); }
           H.eventos.push({ dia: d, nome: e.nome, alvo: x.a.nome });
         }
       }
     }
+    if (RZ) RZ.marca('8');
     // 8. fluxos de pessoas: nascimento, crescimento, qualificação, desatualização, compra de imóvel, envelhecimento
     const ritmo = {}; for (const t of cat.tecnologias || []) { const h = techHist[t.id], ant = h.length >= 7 ? h[h.length - 7] : (h[0] ?? tech[t.id]); ritmo[t.id] = clamp(100 * (tech[t.id] - ant) / Math.max(ant, 100) / 7, 0, 5); } // % ao dia, limitado a 5
     const mov = [];
@@ -751,6 +788,7 @@ function simular(catOrig, opts = {}) {
       const incs = ats.filter(y => (y.a.receitas || []).includes(INC.receita || 'incorporacao')), tc = incs.reduce((t, y) => t + y.cap, 0); for (const y of incs) y.caixa += p.resta * (q / p.q) * y.cap / Math.max(tc, 1e-9); if (q < p.q) for (const y of incs) y.caixa += 0; // quem saiu do grupo antes da entrega perde a unidade (vai ao estoque)
       vendaImoveis += p.resta; pendentes.splice(k, 1); k--; }
     if (bImov) absorcao += 0.03 * vendaPlanta;
+    if (RZ) RZ.marca('9');
     // 9. capacidade de amanhã
     for (const x of ats) {
       const a = x.a;
@@ -791,6 +829,7 @@ function simular(catOrig, opts = {}) {
       } else x.cap = Math.max(0, x.cap * (1 + taxa));
       x.prodOntem = x.prodHoje;
     }
+    if (RZ) RZ.marca('9b');
     // 9b. mercado de trabalho: reajuste anual pela inflação, saídas (pedidos de demissão e demissões com indenização), troca de emprego por salário melhor e contratações
     fin.indenizacoes = 0;
     if (EMP) {
@@ -849,7 +888,7 @@ function simular(catOrig, opts = {}) {
         if (mv > 0) {
           const sobra = Math.max(0, TV - cont - PD2), tot = somaCap(E) + PD2, exc = PD2 - +(R.desempregoEmigracao ?? 0.08) * tot;
           if (sobra > 0) { const ref = PD2 > 0 ? D : E, tr = somaCap(ref); if (tr > 0) for (const x of ref) { const alvoD = x.a.vinculo === 'D' ? x : x.gemeo, q = mv * sobra * x.cap / tr; alvoD.cap += q; } migr += mv * sobra; }
-          else if (exc > 0 && PD2 > 0) { const q = mv * exc; for (const x of D) { const qx = q * x.cap / PD2, pc = x.caixa / Math.max(x.cap, 1e-9); levaHip(x, null, qx); x.cap -= qx; x.caixa -= pc * qx; } migr -= q; }
+          else if (exc > 0 && PD2 > 0) { const q = mv * exc; for (const x of D) { const qx = q * x.cap / PD2, pc = x.caixa / Math.max(x.cap, 1e-9); levaHip(x, null, qx); x.cap -= qx; x.caixa -= pc * qx; if (RZ) RZ.ext(-(pc * qx - 0), 'emigracao'); } migr -= q; }
         }
         vagasT[g] = Math.max(0, TV - cont); desempT[g] = somaCap(D);
         const salM = empregadores.reduce((t, x) => t + (x.vinc[g] || 0) * (x.sal[g] || 0), 0), vt = empregadores.reduce((t, x) => t + (x.vinc[g] || 0), 0);
@@ -875,6 +914,7 @@ function simular(catOrig, opts = {}) {
         b.travadoAntes = travado(b);
       }
     }
+    if (RZ) RZ.marca('10');
     // 10. preços de amanhã: custo médio de quem produz + imposto + margem (ou oferta e procura, para o que as famílias vendem)
     for (const b of cat.bens) {
       const g = b.id;
@@ -924,6 +964,7 @@ function simular(catOrig, opts = {}) {
       }
       prodOntem[g] = prodHoje[g]; demOntem[g] = demanda[g];
     }
+    if (RZ) RZ.marca('11');
     // 11. tecnologia: cresce com a produção do bem-fonte e envelhece todo dia
     for (const t of cat.tecnologias || []) { techHist[t.id].push(tech[t.id]); const ok = (t.requer || []).every(q => (tech[q.tecnologia] || 0) >= +(q.nivel || 0)); tech[t.id] = (tech[t.id] + (ok ? (prodHoje[t.bemFonte] || 0) * +t.fator : 0)) * (1 - +(t.obsolescencia || 0)); } // só avança com os pré-requisitos
     { const pg = cat.bens.filter(b => !b.gratuito && +b.precoInicial > 0 && consumidos.has(b.id)); /* índice de preços: só o que as pessoas consomem */ ipc = pg.length ? pg.reduce((t, b) => t + preco[b.id] / +b.precoInicial, 0) / pg.length : 1; }
@@ -931,6 +972,7 @@ function simular(catOrig, opts = {}) {
     // auditoria (opcional): fluxos de cada bem por dia, para os testes
     if (opts.auditoria) { H.aud = H.aud || {}; for (const b of cat.bens) { const g = b.id, a = H.aud[g] = H.aud[g] || { est: [], dem: [], vend: [], prod: [], imp: [], exp: [], perda: [] };
       a.est.push(est0[g] ?? 0); a.dem.push(demanda[g] || 0); a.vend.push(vendido[g] || 0); a.prod.push((prodHoje[g] || 0) - (importador ? (importador.prodHoje?.[g] || 0) : 0)); a.imp.push(importador ? (importador.prodHoje?.[g] || 0) : 0); a.exp.push(expHoje[g] ? expHoje[g].q : 0); a.perda.push(perdaQ[g] || 0); } }
+    if (RZ) { RZ.marca('fim'); const res = {}; for (const k of new Set([...Object.keys(RZ.dia), ...Object.keys(RZ.fora)])) { const r = (RZ.dia[k] || 0) - (RZ.fora[k] || 0); if (Math.abs(r) > 1e-6) res[k] = r; } (H.razao = H.razao || []).push({ residuo: res, motivos: RZ.motivos, M: RZ.ult }); }
     H.dias.push(d); cat.bens.forEach(b => H.preco[b.id].push(preco[b.id]));
     ats.forEach(x => {
       const id = x.a.id, dom = Object.entries(x.mix).sort((p, q) => q[1] - p[1])[0];

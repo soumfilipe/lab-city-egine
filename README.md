@@ -4,7 +4,7 @@ Laboratório da economia do jogo de cidade: um motor de simulação em JavaScrip
 
 ## Arquivos
 
-- `engine.js`: o motor. `simular(catalogo, { dias, aquecimento, auditoria })` devolve o histórico diário.
+- `engine.js`: o motor. `simular(catalogo, { dias, aquecimento, auditoria })` devolve o histórico diário. Com `auditoria`, registra também os fluxos de cada bem (`H.aud`) e a razão do dinheiro (`H.razao`): por dia, os fluxos com o mundo de fora e o resíduo sem origem.
 - `catalogo.json`: bens, receitas, tipos de empresa e serviço, população, políticas, eventos, secretarias, comércio exterior e regras.
 - `index.html`: a página do laboratório, com o motor e o catálogo embutidos (precisa ser um arquivo só para ser publicada).
 - `scripts/montar.py`: embute `engine.js` e `catalogo.json` no `index.html`. Rode depois de mudar qualquer um dos dois.
@@ -19,6 +19,7 @@ node testes/estabilidade.js juros 1800        # cenário de juros altos
 node testes/estabilidade.js falta 700         # cenário de falta de trabalhadores
 node testes/moradia.js padrao                 # moradia e incorporação em 400 dias
 node testes/auditoria-bens.js 1000            # fluxos de cada bem
+node testes/conservacao.js 1800 padrao        # nenhum dinheiro aparece ou some sem origem
 node testes/fomento.js                        # cidade sem política × jogador fomentando indústrias
 ```
 
