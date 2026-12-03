@@ -1,0 +1,3826 @@
+{
+ "regras": {
+  "dias": 400,
+  "semente": 42,
+  "imposto": 0.12,
+  "custoFixo": 0,
+  "caixaInicial": 20000,
+  "sensUtil": 2,
+  "dividendos": 0.3,
+  "limiarBemEstar": 0.7,
+  "creditoDias": 10,
+  "perdaFalencia": 0.3,
+  "margemNormal": 0.08,
+  "impostoDividendos": 0.3,
+  "iptu": 2,
+  "faixasIR": [
+   {
+    "ate": 20,
+    "aliquota": 0
+   },
+   {
+    "ate": 45,
+    "aliquota": 0.1
+   },
+   {
+    "ate": null,
+    "aliquota": 0.25
+   }
+  ],
+  "patrimonioLimite": 100,
+  "patrimonioAliquota": 0.01,
+  "velocidadeTroca": 0.02,
+  "limiarTroca": 0.03,
+  "limiteDivida": 200000,
+  "tetoSalario": 15,
+  "taxaBasica": 0.0003,
+  "creditoFamilia": 0,
+  "prazoDividas": 180,
+  "financiamentoDias": 300,
+  "pesoJurosInvestimento": 0.5,
+  "velocidadeBancos": 0.01,
+  "inadimplenciaDias": 120,
+  "seguroDesemprego": 0.3,
+  "disponibilidadeDias": 10,
+  "empregos": true,
+  "empregoInicial": 0.95,
+  "velocidadeContratacao": 0.2,
+  "velocidadeDemissao": 0.05,
+  "rotatividade": 0.002,
+  "trocaEmprego": 0.01,
+  "indenizacaoDias": 30,
+  "reajusteInflacao": true,
+  "reajusteDias": 365,
+  "premioContratacao": 0.2,
+  "migracaoTrabalho": 0.02,
+  "desempregoEmigracao": 0.08,
+  "fpmPorHabitante": 5,
+  "probCorteFPM": 0.002,
+  "custoUrbano": {
+   "bem": "manutencao",
+   "bemPorArea": 0.01,
+   "trabalhoPorArea": 0.009,
+   "bemTrabalho": "trabalho",
+   "pesoHabitante": 0.3,
+   "diasQualidade": 90,
+   "efeitoBemEstar": 0.2,
+   "efeitoProducao": 0.15
+  },
+  "regraFiscal": {
+   "reservaDias": 90,
+   "velocidade": 0.02,
+   "destino": "nenhum"
+  },
+  "impostoServicos": 0.05,
+  "cotaParteICMS": 0.25,
+  "impostosFederaisNaCidade": false,
+  "transferenciasVinculadas": [
+   {
+    "nome": "SUS (saúde)",
+    "secretaria": "saude",
+    "porHabitante": 1
+   },
+   {
+    "nome": "FUNDEB (educação)",
+    "secretaria": "educacao",
+    "porHabitante": 1
+   }
+  ],
+  "reservaEmpresasDias": 15,
+  "moradia": {
+   "entrada": 0.1,
+   "prazoFinanciamentoDias": 10950,
+   "favelaInicial": 0,
+   "favelaCresce": 0.016666666666666666,
+   "favelaDiminui": 0.005555555555555556,
+   "favelaBemEstar": 0.4,
+   "favelaQualidade": 0.5,
+   "entradaPlanta": 0.05,
+   "pessoasPorImovel": 2.5,
+   "comprometimentoRenda": 0.3,
+   "premioCasaPropria": 1.8,
+   "fatorJurosFinanciamento": 0.9,
+   "atrasoRetomadaDias": 90,
+   "retomadaDia": 0.01,
+   "valorLeilao": 0.7
+  },
+  "incorporacao": {
+   "receita": "incorporacao",
+   "receitaEmpreitada": "empreitada",
+   "cicloDias": 15,
+   "prazoDias": 270,
+   "margemMinima": 0.2,
+   "lancamentoMinimo": 8,
+   "lancamentoMaximo": 40,
+   "descontoPlanta": 0.1,
+   "pesoAluguel": 0.5
+  },
+  "terreno": {
+   "precoBase": 10000,
+   "elasticidade": 0.7,
+   "zoneamento": 0
+  },
+  "crime": {
+   "pesoDesigualdade": 3,
+   "pesoDesemprego": 2
+  },
+  "aquecimentoDias": 0,
+  "cestaImportada": {
+   "fracao": 0,
+   "margemVarejo": 0.25,
+   "trabalhoVarejo": 0.5
+  },
+  "lrf": {
+   "limiteDividaRCL": 1.2,
+   "alerta": 0.6,
+   "piso": 0.2
+  },
+  "custoAdministrativo": {
+   "porHabitante": 1.5
+  },
+  "servicosPublicos": {
+   "ajustar": true,
+   "folga": 0.1,
+   "velocidade": 0.02
+  }
+ },
+ "bens": [
+  {
+   "id": "comida",
+   "nome": "Comida",
+   "precoInicial": 25.6,
+   "estoqueInicial": 2000,
+   "perda": 0.05,
+   "metaDias": 3,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "perecivel",
+    "precoMundial": 28,
+    "volatilidade": 0.01,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 60,
+    "pesoFrete": 2
+   }
+  },
+  {
+   "id": "luz",
+   "nome": "Luz",
+   "precoInicial": 4.6,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "energia",
+    "precoMundial": 5.2,
+    "volatilidade": 0.008,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 60
+   }
+  },
+  {
+   "id": "agua",
+   "nome": "Água",
+   "precoInicial": 4.1,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.05
+  },
+  {
+   "id": "trabalho",
+   "nome": "Trabalho básico",
+   "precoInicial": 40,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.015,
+   "precoMinimo": 20,
+   "isentoVendas": true,
+   "reservaCustoVida": 0
+  },
+  {
+   "id": "trab_ti",
+   "nome": "Trabalho em TI",
+   "precoInicial": 60,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.015,
+   "precoMinimo": 20,
+   "isentoVendas": true,
+   "reservaCustoVida": 1.5
+  },
+  {
+   "id": "trab_saude",
+   "nome": "Trabalho em saúde",
+   "precoInicial": 60,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.015,
+   "precoMinimo": 20,
+   "isentoVendas": true,
+   "reservaCustoVida": 1.5
+  },
+  {
+   "id": "trab_educacao",
+   "nome": "Trabalho em educação",
+   "precoInicial": 55,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.015,
+   "precoMinimo": 20,
+   "isentoVendas": true,
+   "reservaCustoVida": 1.5
+  },
+  {
+   "id": "trab_agro",
+   "nome": "Trabalho em agronomia",
+   "precoInicial": 55,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.015,
+   "precoMinimo": 20,
+   "isentoVendas": true,
+   "reservaCustoVida": 1.5
+  },
+  {
+   "id": "aluguel",
+   "nome": "Aluguel",
+   "precoInicial": 4.7,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.03,
+   "servico": true,
+   "mercadoVacancia": {
+    "vacanciaNatural": 0.05,
+    "sensibilidade": 0.002,
+    "rotatividade": 0.003,
+    "reajusteAnual": true
+   }
+  },
+  {
+   "id": "lazer",
+   "nome": "Lazer",
+   "precoInicial": 12.8,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "turismo",
+    "turismo": true,
+    "exportavel": true,
+    "importavel": false,
+    "mercadoExterno": 60,
+    "precoMundial": 12.8,
+    "volatilidade": 0
+   },
+   "servico": true
+  },
+  {
+   "id": "manutencao",
+   "nome": "Manutenção",
+   "precoInicial": 21,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 25,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 20
+   }
+  },
+  {
+   "id": "software",
+   "nome": "Software",
+   "precoInicial": 32.5,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "digital",
+    "precoMundial": 36,
+    "volatilidade": 0.008,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 40
+   },
+   "servico": true
+  },
+  {
+   "id": "saude",
+   "nome": "Saúde pública",
+   "gratuito": true,
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0
+  },
+  {
+   "id": "refeicao",
+   "nome": "Refeição escolar",
+   "gratuito": true,
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0
+  },
+  {
+   "id": "educacao",
+   "nome": "Educação básica",
+   "gratuito": true,
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0
+  },
+  {
+   "id": "form_ti",
+   "nome": "Formação em TI",
+   "gratuito": true,
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0
+  },
+  {
+   "id": "form_saude",
+   "nome": "Formação em saúde",
+   "gratuito": true,
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0
+  },
+  {
+   "id": "form_educacao",
+   "nome": "Formação em educação",
+   "gratuito": true,
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0
+  },
+  {
+   "id": "form_agro",
+   "nome": "Formação em agronomia",
+   "gratuito": true,
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0
+  },
+  {
+   "id": "frete_rodovia",
+   "nome": "Capacidade da rodovia",
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0,
+   "gratuito": true
+  },
+  {
+   "id": "frete_ferrovia",
+   "nome": "Capacidade da ferrovia",
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0,
+   "gratuito": true
+  },
+  {
+   "id": "cap_linha",
+   "nome": "Capacidade da linha de transmissão",
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0,
+   "gratuito": true
+  },
+  {
+   "id": "cap_fibra",
+   "nome": "Capacidade da fibra óptica",
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0,
+   "gratuito": true
+  },
+  {
+   "id": "tratamento_residuos",
+   "nome": "Tratamento de resíduos",
+   "precoInicial": 6.5,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "residuos",
+    "precoMundial": 10,
+    "volatilidade": 0.005,
+    "importavel": false,
+    "exportavel": true,
+    "mercadoExterno": 60,
+    "pracas": [
+     "vizinhas"
+    ]
+   },
+   "servico": true
+  },
+  {
+   "id": "seguranca",
+   "nome": "Policiamento",
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0,
+   "gratuito": true
+  },
+  {
+   "precoInicial": 22,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0.05,
+   "sensibilidade": 0.05,
+   "id": "obra",
+   "nome": "Obra (construção)",
+   "servico": true,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 30,
+    "volatilidade": 0.005,
+    "importavel": true,
+    "exportavel": false,
+    "mercadoExterno": 0,
+    "pesoFrete": 2
+   }
+  },
+  {
+   "precoInicial": 40,
+   "estoqueInicial": 0,
+   "perda": 0.001,
+   "metaDias": 10,
+   "sensibilidade": 0.05,
+   "id": "maquinas",
+   "nome": "Máquinas complexas (importadas)",
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 38,
+    "volatilidade": 0.005,
+    "importavel": true,
+    "exportavel": false,
+    "mercadoExterno": 0,
+    "pesoFrete": 3
+   }
+  },
+  {
+   "precoInicial": 6,
+   "estoqueInicial": 0,
+   "perda": 0.002,
+   "metaDias": 10,
+   "sensibilidade": 0.05,
+   "id": "material",
+   "nome": "Material de construção",
+   "comercio": {
+    "carga": "granel",
+    "precoMundial": 7,
+    "volatilidade": 0.008,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 40,
+    "pesoFrete": 6
+   }
+  },
+  {
+   "precoInicial": 70000,
+   "estoqueInicial": 10,
+   "perda": 5e-05,
+   "metaDias": 60,
+   "sensibilidade": 0.02,
+   "id": "imovel",
+   "nome": "Imóvel (unidade de moradia)",
+   "servico": true,
+   "mercadoEstoque": {
+    "diasAlvo": 120,
+    "sensibilidade": 0.005,
+    "pisoCusto": 0.8
+   }
+  },
+  {
+   "id": "maq_simples",
+   "nome": "Equipamentos simples (estruturas, implementos, peças)",
+   "precoInicial": 25,
+   "estoqueInicial": 40,
+   "perda": 0.001,
+   "metaDias": 10,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 26,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 15,
+    "pesoFrete": 3
+   }
+  },
+  {
+   "id": "maq_perigosas",
+   "nome": "Equipamentos perigosos (caldeiras, explosivos, químicos)",
+   "precoInicial": 50,
+   "estoqueInicial": 10,
+   "perda": 0.001,
+   "metaDias": 10,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 45,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": false,
+    "mercadoExterno": 0,
+    "licenca": 0.15,
+    "controlado": {
+     "atrasoDias": 20
+    },
+    "pesoFrete": 3
+   },
+   "controlado": true
+  },
+  {
+   "id": "combustivel",
+   "nome": "Combustível",
+   "precoInicial": 6,
+   "estoqueInicial": 1500,
+   "perda": 0.002,
+   "metaDias": 5,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "granel",
+    "precoMundial": 6,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 30,
+    "pesoFrete": 2
+   }
+  },
+  {
+   "id": "fertilizante",
+   "nome": "Fertilizante e defensivos",
+   "precoInicial": 9,
+   "estoqueInicial": 1200,
+   "perda": 0.002,
+   "metaDias": 10,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "granel",
+    "precoMundial": 9,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 20,
+    "pesoFrete": 3
+   }
+  },
+  {
+   "id": "medicamentos",
+   "nome": "Medicamentos e insumos hospitalares",
+   "precoInicial": 20,
+   "estoqueInicial": 400,
+   "perda": 0.003,
+   "metaDias": 10,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 20,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 15,
+    "pesoFrete": 0.3
+   }
+  },
+  {
+   "id": "material_didatico",
+   "nome": "Material didático",
+   "precoInicial": 8,
+   "estoqueInicial": 200,
+   "perda": 0.001,
+   "metaDias": 10,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 8,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 10,
+    "pesoFrete": 1
+   }
+  },
+  {
+   "id": "veiculos",
+   "nome": "Veículos",
+   "precoInicial": 80,
+   "estoqueInicial": 5,
+   "perda": 0.001,
+   "metaDias": 10,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 80,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": false,
+    "mercadoExterno": 0,
+    "pesoFrete": 4
+   }
+  },
+  {
+   "id": "computadores",
+   "nome": "Computadores",
+   "precoInicial": 50,
+   "estoqueInicial": 5,
+   "perda": 0.001,
+   "metaDias": 10,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 50,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": false,
+    "mercadoExterno": 0,
+    "pesoFrete": 0.5
+   }
+  },
+  {
+   "id": "fiscalizacao",
+   "nome": "Defesa civil e fiscalização",
+   "gratuito": true,
+   "precoInicial": 0,
+   "estoqueInicial": 0,
+   "perda": 1,
+   "metaDias": 0,
+   "sensibilidade": 0
+  },
+  {
+   "id": "alimento_processado",
+   "nome": "Alimento processado",
+   "precoInicial": 12,
+   "estoqueInicial": 0,
+   "perda": 0.003,
+   "metaDias": 5,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 12,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 30,
+    "pesoFrete": 2
+   }
+  },
+  {
+   "id": "vestuario_moveis",
+   "nome": "Roupa e móveis",
+   "precoInicial": 15,
+   "estoqueInicial": 0,
+   "perda": 0.002,
+   "metaDias": 5,
+   "sensibilidade": 0.05,
+   "comercio": {
+    "carga": "geral",
+    "precoMundial": 15,
+    "volatilidade": 0.006,
+    "importavel": true,
+    "exportavel": true,
+    "mercadoExterno": 30,
+    "pesoFrete": 1
+   }
+  }
+ ],
+ "receitas": [
+  {
+   "id": "fazenda_trad",
+   "nome": "Fazenda tradicional",
+   "produz": "comida",
+   "qtdProduzida": 5,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1.9,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.4,
+     "papel": "essencial"
+    },
+    {
+     "bem": "fertilizante",
+     "qtd": 0.8,
+     "papel": "essencial"
+    },
+    {
+     "bem": "veiculos",
+     "qtd": 0.0005,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "fazenda_auto",
+   "nome": "Fazenda automatizada (compra software)",
+   "produz": "comida",
+   "qtdProduzida": 5,
+   "tecnologia": "automacao",
+   "nivelMinimo": 3000,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 0.8,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trab_agro",
+     "qtd": 0.1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "software",
+     "qtd": 0.2,
+     "papel": "assinatura"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "fertilizante",
+     "qtd": 1.0,
+     "papel": "essencial"
+    },
+    {
+     "bem": "veiculos",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "fazenda_auto_ti",
+   "nome": "Fazenda automatizada (TI própria)",
+   "produz": "comida",
+   "qtdProduzida": 5,
+   "tecnologia": "automacao",
+   "nivelMinimo": 3000,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 0.8,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trab_agro",
+     "qtd": 0.1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trab_ti",
+     "qtd": 0.4,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "fertilizante",
+     "qtd": 1.0,
+     "papel": "essencial"
+    },
+    {
+     "bem": "veiculos",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "usina",
+   "nome": "Usina de energia",
+   "produz": "luz",
+   "qtdProduzida": 20,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.2,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_perigosas",
+     "qtd": 0.003,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "estacao_agua",
+   "nome": "Estação de água",
+   "produz": "agua",
+   "qtdProduzida": 25,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.2,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "maq_perigosas",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "locacao",
+   "nome": "Locação de imóveis",
+   "produz": "aluguel",
+   "qtdProduzida": 2.5,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 0.14,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.054,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "oficina",
+   "nome": "Oficina de manutenção",
+   "produz": "manutencao",
+   "qtdProduzida": 4,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_simples",
+     "qtd": 0.01,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.1,
+     "papel": "essencial"
+    }
+   ]
+  },
+  {
+   "id": "centro_lazer",
+   "nome": "Centro de lazer",
+   "produz": "lazer",
+   "qtdProduzida": 8,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "dev_software",
+   "nome": "Desenvolvimento de software",
+   "produz": "software",
+   "qtdProduzida": 4,
+   "insumos": [
+    {
+     "bem": "trab_ti",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trabalho",
+     "qtd": 0.3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.02,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "computadores",
+     "qtd": 0.01,
+     "papel": "manutencao"
+    }
+   ],
+   "escala": 0.3
+  },
+  {
+   "id": "atendimento",
+   "nome": "Atendimento hospitalar",
+   "produz": "saude",
+   "qtdProduzida": 10,
+   "insumos": [
+    {
+     "bem": "trab_saude",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trabalho",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.2,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "medicamentos",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "veiculos",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "computadores",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "refeicao_escolar",
+   "nome": "Refeição escolar",
+   "produz": "refeicao",
+   "qtdProduzida": 1,
+   "insumos": [
+    {
+     "bem": "comida",
+     "qtd": 0.1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trabalho",
+     "qtd": 0.02,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 0.2,
+     "papel": "opcional"
+    }
+   ]
+  },
+  {
+   "id": "ensino_basico",
+   "nome": "Ensino básico",
+   "produz": "educacao",
+   "qtdProduzida": 15,
+   "insumos": [
+    {
+     "bem": "trab_educacao",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trabalho",
+     "qtd": 2.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.1,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "material_didatico",
+     "qtd": 0.75,
+     "papel": "essencial"
+    },
+    {
+     "bem": "computadores",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "curso_ti",
+   "nome": "Curso de TI",
+   "produz": "form_ti",
+   "qtdProduzida": 10,
+   "insumos": [
+    {
+     "bem": "trab_educacao",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trab_ti",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.2,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "material_didatico",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "computadores",
+     "qtd": 0.005,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "curso_saude",
+   "nome": "Curso de saúde",
+   "produz": "form_saude",
+   "qtdProduzida": 10,
+   "insumos": [
+    {
+     "bem": "trab_educacao",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trab_saude",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.2,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "material_didatico",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "computadores",
+     "qtd": 0.005,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "curso_educacao",
+   "nome": "Curso de educação",
+   "produz": "form_educacao",
+   "qtdProduzida": 10,
+   "insumos": [
+    {
+     "bem": "trab_educacao",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trab_educacao",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.2,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "material_didatico",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "computadores",
+     "qtd": 0.005,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "curso_agro",
+   "nome": "Curso de agronomia",
+   "produz": "form_agro",
+   "qtdProduzida": 10,
+   "insumos": [
+    {
+     "bem": "trab_educacao",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trab_agro",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.2,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "material_didatico",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "computadores",
+     "qtd": 0.005,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "operar_rodovia",
+   "nome": "Operar rodovia",
+   "produz": "frete_rodovia",
+   "qtdProduzida": 20,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 0.3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.1,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "operar_ferrovia",
+   "nome": "Operar ferrovia",
+   "produz": "frete_ferrovia",
+   "qtdProduzida": 40,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.2,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "operar_linha",
+   "nome": "Operar linha de transmissão",
+   "produz": "cap_linha",
+   "qtdProduzida": 20,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 0.1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.1,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "operar_fibra",
+   "nome": "Operar fibra óptica",
+   "produz": "cap_fibra",
+   "qtdProduzida": 20,
+   "insumos": [
+    {
+     "bem": "trab_ti",
+     "qtd": 0.05,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "tratar_residuos",
+   "nome": "Tratar resíduos",
+   "produz": "tratamento_residuos",
+   "qtdProduzida": 10,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.1,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "veiculos",
+     "qtd": 0.003,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "maq_perigosas",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "patrulhar",
+   "nome": "Patrulhar",
+   "produz": "seguranca",
+   "qtdProduzida": 10,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "veiculos",
+     "qtd": 0.003,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.2,
+     "papel": "essencial"
+    }
+   ]
+  },
+  {
+   "id": "empreitada",
+   "nome": "Empreitada (obras para terceiros)",
+   "produz": "obra",
+   "qtdProduzida": 5,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "material",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_simples",
+     "qtd": 0.01,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "maquinas",
+     "qtd": 0.01,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "maq_perigosas",
+     "qtd": 0.005,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "veiculos",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "incorporacao",
+   "nome": "Incorporação (moradias para vender)",
+   "produz": "imovel",
+   "qtdProduzida": 0.0027,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "material",
+     "qtd": 8.2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_simples",
+     "qtd": 0.01,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "maquinas",
+     "qtd": 0.01,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "maq_perigosas",
+     "qtd": 0.005,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "veiculos",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "fabricar_material",
+   "nome": "Fabricar material de construção",
+   "produz": "material",
+   "qtdProduzida": 10,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.1,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_perigosas",
+     "qtd": 0.003,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "locacao_direta",
+   "nome": "Aluguel direto (sem imobiliária)",
+   "produz": "aluguel",
+   "qtdProduzida": 2.5,
+   "insumos": [
+    {
+     "bem": "manutencao",
+     "qtd": 0.06,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "fabricar_maq_simples",
+   "nome": "Metalurgia (equipamentos simples)",
+   "produz": "maq_simples",
+   "qtdProduzida": 6,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "material",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_perigosas",
+     "qtd": 0.003,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.1,
+     "papel": "manutencao"
+    }
+   ],
+   "tecnologia": "mecanica",
+   "nivelMinimo": 15000
+  },
+  {
+   "id": "biocombustivel",
+   "nome": "Biocombustível (de comida)",
+   "produz": "combustivel",
+   "qtdProduzida": 8,
+   "insumos": [
+    {
+     "bem": "comida",
+     "qtd": 0.6,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trabalho",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    }
+   ],
+   "tecnologia": "agroindustria",
+   "nivelMinimo": 2500
+  },
+  {
+   "id": "compostagem",
+   "nome": "Compostagem (fertilizante do lixo orgânico)",
+   "produz": "fertilizante",
+   "qtdProduzida": 6,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    }
+   ],
+   "tecnologia": "agroindustria",
+   "nivelMinimo": 1500
+  },
+  {
+   "id": "manipular_medicamentos",
+   "nome": "Laboratório e farmácia de manipulação",
+   "produz": "medicamentos",
+   "qtdProduzida": 5,
+   "insumos": [
+    {
+     "bem": "trab_saude",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trabalho",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "material",
+     "qtd": 0.2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_perigosas",
+     "qtd": 0.002,
+     "papel": "manutencao"
+    }
+   ],
+   "tecnologia": "farmaceutica",
+   "nivelMinimo": 4000
+  },
+  {
+   "id": "imprimir_didatico",
+   "nome": "Gráfica (material didático)",
+   "produz": "material_didatico",
+   "qtdProduzida": 7.5,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "material",
+     "qtd": 0.3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    }
+   ],
+   "tecnologia": "automacao",
+   "nivelMinimo": 5000
+  },
+  {
+   "id": "fiscalizar",
+   "nome": "Fiscalizar e licenciar",
+   "produz": "fiscalizacao",
+   "qtdProduzida": 10,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1,
+     "papel": "essencial"
+    }
+   ]
+  },
+  {
+   "id": "processar_alimentos",
+   "nome": "Agroindústria (alimento processado)",
+   "produz": "alimento_processado",
+   "qtdProduzida": 6,
+   "tecnologia": "agroindustria",
+   "nivelMinimo": 1000,
+   "insumos": [
+    {
+     "bem": "comida",
+     "qtd": 1.2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "trabalho",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "agua",
+     "qtd": 0.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_simples",
+     "qtd": 0.005,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "confeccionar",
+   "nome": "Confecção e marcenaria",
+   "produz": "vestuario_moveis",
+   "qtdProduzida": 6,
+   "tecnologia": "mecanica",
+   "nivelMinimo": 8000,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 1.5,
+     "papel": "essencial"
+    },
+    {
+     "bem": "material",
+     "qtd": 0.4,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.05,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_simples",
+     "qtd": 0.005,
+     "papel": "manutencao"
+    },
+    {
+     "bem": "manutencao",
+     "qtd": 0.05,
+     "papel": "manutencao"
+    }
+   ]
+  },
+  {
+   "id": "recondicionar_maquinas",
+   "nome": "Recondicionar máquinas complexas",
+   "produz": "maquinas",
+   "qtdProduzida": 2,
+   "tecnologia": "mecanica",
+   "nivelMinimo": 30000,
+   "insumos": [
+    {
+     "bem": "trabalho",
+     "qtd": 2,
+     "papel": "essencial"
+    },
+    {
+     "bem": "maq_simples",
+     "qtd": 0.3,
+     "papel": "essencial"
+    },
+    {
+     "bem": "luz",
+     "qtd": 1,
+     "papel": "essencial"
+    },
+    {
+     "bem": "combustivel",
+     "qtd": 0.1,
+     "papel": "essencial"
+    }
+   ]
+  }
+ ],
+ "arquetipos": [
+  {
+   "id": "fazendas",
+   "nome": "Fazendas",
+   "categoria": "empresa",
+   "receitas": [
+    "fazenda_trad",
+    "fazenda_auto",
+    "fazenda_auto_ti"
+   ],
+   "capacidadeInicial": 120,
+   "caixaInicial": 15000,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 400,
+   "dono": "proprietarios"
+  },
+  {
+   "id": "usina",
+   "nome": "Usina de energia",
+   "categoria": "empresa",
+   "receitas": [
+    "usina"
+   ],
+   "capacidadeInicial": 56,
+   "caixaInicial": 10000,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 600,
+   "dono": "proprietarios",
+   "mixMaquinas": {
+    "maq_simples": 0.08,
+    "maquinas": 0.14,
+    "maq_perigosas": 0.08
+   }
+  },
+  {
+   "id": "agua",
+   "nome": "Companhia de água",
+   "categoria": "empresa",
+   "receitas": [
+    "estacao_agua"
+   ],
+   "capacidadeInicial": 42,
+   "caixaInicial": 10000,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 600,
+   "dono": "proprietarios"
+  },
+  {
+   "id": "imobiliaria",
+   "nome": "Imobiliárias",
+   "categoria": "empresa",
+   "receitas": [
+    "locacao"
+   ],
+   "capacidadeInicial": 185,
+   "caixaInicial": 20000,
+   "investimento": 0.05,
+   "depreciacao": 5e-05,
+   "crescimento": 0,
+   "custoExpansao": 70000,
+   "dono": "proprietarios",
+   "imoveis": 1,
+   "compraImovel": true,
+   "imovelPorCap": 1,
+   "prioridadeVenda": 1,
+   "inadimplencia": 0.01
+  },
+  {
+   "id": "oficina",
+   "nome": "Oficinas",
+   "categoria": "empresa",
+   "receitas": [
+    "oficina",
+    "recondicionar_maquinas"
+   ],
+   "capacidadeInicial": 19,
+   "caixaInicial": 3000,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 300,
+   "dono": "proprietarios"
+  },
+  {
+   "id": "lazer",
+   "nome": "Centros de lazer",
+   "categoria": "empresa",
+   "receitas": [
+    "centro_lazer"
+   ],
+   "capacidadeInicial": 60,
+   "caixaInicial": 5000,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 400,
+   "dono": "proprietarios"
+  },
+  {
+   "id": "software",
+   "nome": "Empresas de software",
+   "categoria": "empresa",
+   "receitas": [
+    "dev_software"
+   ],
+   "capacidadeInicial": 20,
+   "caixaInicial": 5000,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 500,
+   "dono": "formados_ti"
+  },
+  {
+   "id": "hospital",
+   "nome": "Hospital público",
+   "categoria": "publico",
+   "receitas": [
+    "atendimento"
+   ],
+   "capacidadeInicial": 10,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 2000,
+   "secretaria": "saude"
+  },
+  {
+   "id": "merenda",
+   "nome": "Merenda escolar",
+   "categoria": "publico",
+   "receitas": [
+    "refeicao_escolar"
+   ],
+   "capacidadeInicial": 0,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 50,
+   "secretaria": "educacao"
+  },
+  {
+   "id": "escola",
+   "nome": "Escola pública",
+   "categoria": "publico",
+   "receitas": [
+    "ensino_basico"
+   ],
+   "capacidadeInicial": 11,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 1500,
+   "secretaria": "educacao"
+  },
+  {
+   "id": "universidade",
+   "nome": "Universidade pública",
+   "categoria": "publico",
+   "receitas": [
+    "curso_ti",
+    "curso_saude",
+    "curso_educacao",
+    "curso_agro"
+   ],
+   "capacidadeInicial": 4,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 3000,
+   "mixFixo": {
+    "curso_ti": 0.3,
+    "curso_saude": 0.3,
+    "curso_educacao": 0.25,
+    "curso_agro": 0.15
+   },
+   "secretaria": "educacao"
+  },
+  {
+   "id": "banco_privado",
+   "nome": "Banco privado",
+   "categoria": "banco",
+   "receitas": [],
+   "capacidadeInicial": 0,
+   "caixaInicial": 40000,
+   "spreadEmpresa": 0.0004,
+   "spreadFamilia": 0.001,
+   "spreadPrefeitura": 0.0002,
+   "rendimento": 0.8,
+   "capitalMinimo": 0.1,
+   "dono": "proprietarios",
+   "depreciacao": 0,
+   "crescimento": 0,
+   "investimento": 0
+  },
+  {
+   "id": "banco_publico",
+   "nome": "Banco público",
+   "categoria": "banco",
+   "publico": true,
+   "receitas": [],
+   "capacidadeInicial": 0,
+   "caixaInicial": 0,
+   "spreadEmpresa": 0.0003,
+   "spreadFamilia": 0.0006,
+   "spreadPrefeitura": 0.0001,
+   "rendimento": 0.7,
+   "capitalMinimo": 0.1,
+   "depreciacao": 0,
+   "crescimento": 0,
+   "investimento": 0
+  },
+  {
+   "id": "rodovia",
+   "nome": "Rodovia",
+   "categoria": "publico",
+   "receitas": [
+    "operar_rodovia"
+   ],
+   "capacidadeInicial": 35,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 400,
+   "pesoUrbano": 3,
+   "secretaria": "infraestrutura"
+  },
+  {
+   "id": "ferrovia",
+   "nome": "Ferrovia",
+   "categoria": "publico",
+   "receitas": [
+    "operar_ferrovia"
+   ],
+   "capacidadeInicial": 0,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 1500,
+   "pesoUrbano": 3,
+   "secretaria": "infraestrutura"
+  },
+  {
+   "id": "linha_transmissao",
+   "nome": "Linha de transmissão",
+   "categoria": "publico",
+   "receitas": [
+    "operar_linha"
+   ],
+   "capacidadeInicial": 5,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 800,
+   "pesoUrbano": 1,
+   "secretaria": "infraestrutura"
+  },
+  {
+   "id": "fibra",
+   "nome": "Fibra óptica",
+   "categoria": "publico",
+   "receitas": [
+    "operar_fibra"
+   ],
+   "capacidadeInicial": 5,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 300,
+   "pesoUrbano": 1,
+   "secretaria": "infraestrutura"
+  },
+  {
+   "id": "residuos",
+   "nome": "Central de resíduos",
+   "categoria": "empresa",
+   "receitas": [
+    "tratar_residuos",
+    "compostagem"
+   ],
+   "capacidadeInicial": 3,
+   "caixaInicial": 3000,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 500,
+   "dono": "proprietarios",
+   "mixMaquinas": {
+    "maq_simples": 0.12,
+    "maquinas": 0.12,
+    "maq_perigosas": 0.06
+   }
+  },
+  {
+   "id": "comercio_exterior",
+   "nome": "Comércio exterior",
+   "categoria": "comercio",
+   "receitas": [],
+   "capacidadeInicial": 0,
+   "caixaInicial": 20000,
+   "margemImportacao": 0.1,
+   "dono": "proprietarios",
+   "investimento": 0,
+   "depreciacao": 0,
+   "crescimento": 0
+  },
+  {
+   "id": "guarda",
+   "nome": "Guarda municipal",
+   "categoria": "publico",
+   "receitas": [
+    "patrulhar"
+   ],
+   "capacidadeInicial": 5,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 200,
+   "secretaria": "seguranca"
+  },
+  {
+   "id": "construtora",
+   "nome": "Construtoras",
+   "categoria": "empresa",
+   "receitas": [
+    "empreitada",
+    "incorporacao"
+   ],
+   "capacidadeInicial": 12,
+   "caixaInicial": 8000,
+   "investimento": 0,
+   "depreciacao": 0.001,
+   "crescimento": 0,
+   "custoExpansao": 300,
+   "dono": "proprietarios",
+   "semObra": true,
+   "velocidadeDemissao": 0.3,
+   "indenizacaoDias": 5,
+   "capacidadeElastica": {
+    "velocidade": 0.03,
+    "minimo": 3
+   }
+  },
+  {
+   "id": "olaria",
+   "nome": "Materiais de construção",
+   "categoria": "empresa",
+   "receitas": [
+    "fabricar_material"
+   ],
+   "capacidadeInicial": 3,
+   "caixaInicial": 2000,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 300,
+   "dono": "proprietarios",
+   "semObra": true
+  },
+  {
+   "id": "locadores",
+   "nome": "Pequenos locadores (famílias)",
+   "categoria": "empresa",
+   "receitas": [
+    "locacao_direta"
+   ],
+   "capacidadeInicial": 36,
+   "caixaInicial": 2000,
+   "investimento": 0.03,
+   "depreciacao": 5e-05,
+   "crescimento": 0,
+   "custoExpansao": 70000,
+   "compraImovel": true,
+   "imovelPorCap": 1,
+   "dono": "proprietarios",
+   "prioridadeVenda": 0.6,
+   "inadimplencia": 0.05,
+   "imoveis": 1
+  },
+  {
+   "id": "metalurgica",
+   "nome": "Metalúrgica",
+   "categoria": "empresa",
+   "receitas": [
+    "fabricar_maq_simples"
+   ],
+   "capacidadeInicial": 0,
+   "caixaInicial": 0,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 1500,
+   "dono": "proprietarios",
+   "mixMaquinas": {
+    "maq_simples": 0.1,
+    "maquinas": 0.12,
+    "maq_perigosas": 0.08
+   }
+  },
+  {
+   "id": "biorrefinaria",
+   "nome": "Biorrefinaria",
+   "categoria": "empresa",
+   "receitas": [
+    "biocombustivel"
+   ],
+   "capacidadeInicial": 0,
+   "caixaInicial": 0,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 2000,
+   "dono": "proprietarios",
+   "mixMaquinas": {
+    "maq_simples": 0.1,
+    "maquinas": 0.12,
+    "maq_perigosas": 0.08
+   }
+  },
+  {
+   "id": "laboratorio",
+   "nome": "Laboratório farmacêutico",
+   "categoria": "empresa",
+   "receitas": [
+    "manipular_medicamentos"
+   ],
+   "capacidadeInicial": 0,
+   "caixaInicial": 0,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 2000,
+   "dono": "proprietarios"
+  },
+  {
+   "id": "grafica",
+   "nome": "Gráfica",
+   "categoria": "empresa",
+   "receitas": [
+    "imprimir_didatico"
+   ],
+   "capacidadeInicial": 0,
+   "caixaInicial": 0,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 500,
+   "dono": "proprietarios"
+  },
+  {
+   "id": "defesa_civil",
+   "nome": "Defesa civil e fiscalização",
+   "categoria": "publico",
+   "receitas": [
+    "fiscalizar"
+   ],
+   "capacidadeInicial": 2,
+   "investimento": 0,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 200,
+   "secretaria": "seguranca"
+  },
+  {
+   "id": "agroindustria",
+   "nome": "Agroindústria",
+   "categoria": "empresa",
+   "receitas": [
+    "processar_alimentos"
+   ],
+   "capacidadeInicial": 0,
+   "caixaInicial": 0,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 1500,
+   "dono": "proprietarios",
+   "mixMaquinas": {
+    "maq_simples": 0.15,
+    "maquinas": 0.12,
+    "maq_perigosas": 0.03
+   }
+  },
+  {
+   "id": "confeccao",
+   "nome": "Confecção e marcenaria",
+   "categoria": "empresa",
+   "receitas": [
+    "confeccionar"
+   ],
+   "capacidadeInicial": 0,
+   "caixaInicial": 0,
+   "investimento": 0.05,
+   "depreciacao": 0.0005,
+   "crescimento": 0,
+   "custoExpansao": 800,
+   "dono": "proprietarios",
+   "mixMaquinas": {
+    "maq_simples": 0.2,
+    "maquinas": 0.1
+   }
+  }
+ ],
+ "modificadores": [
+  {
+   "id": "aposentadoria",
+   "nome": "Aposentadoria (previdência, paga de fora)",
+   "tipo": "transferencia",
+   "alvo": "idosos",
+   "valor": 20,
+   "inicio": 1,
+   "ativo": true,
+   "fonte": "externa"
+  },
+  {
+   "id": "merenda",
+   "nome": "Merenda escolar local",
+   "tipo": "investimento",
+   "alvo": "merenda",
+   "valor": 150,
+   "inicio": 60,
+   "ativo": true
+  },
+  {
+   "id": "incentivo_tec",
+   "nome": "Incentivo à automação",
+   "tipo": "subsidio",
+   "alvo": "software",
+   "valor": 20,
+   "inicio": 30,
+   "ativo": false
+  },
+  {
+   "id": "bc_aperto",
+   "nome": "Banco central sobe os juros",
+   "tipo": "taxaBasica",
+   "alvo": "",
+   "valor": 0.0006,
+   "inicio": 120,
+   "ativo": false
+  },
+  {
+   "id": "obra_ferrovia",
+   "nome": "Construção da ferrovia",
+   "tipo": "investimento",
+   "alvo": "ferrovia",
+   "valor": 10,
+   "inicio": 90,
+   "ativo": false
+  },
+  {
+   "id": "tarifa_comida",
+   "nome": "Tarifa sobre comida importada",
+   "tipo": "tarifaImportacao",
+   "alvo": "comida",
+   "valor": 0.2,
+   "inicio": 1,
+   "ativo": false
+  },
+  {
+   "id": "amplia_hospital",
+   "nome": "Ampliação do hospital",
+   "tipo": "investimento",
+   "alvo": "hospital",
+   "valor": 3,
+   "inicio": 150,
+   "ativo": true
+  },
+  {
+   "id": "minha_casa",
+   "nome": "Programa habitacional (subsídio na compra)",
+   "tipo": "programaHabitacional",
+   "alvo": "adultos_inquilinos",
+   "valor": 0.3,
+   "inicio": 60,
+   "ativo": false
+  },
+  {
+   "id": "plano_diretor",
+   "nome": "Revisão do plano diretor",
+   "tipo": "planoDiretor",
+   "alvo": "",
+   "valor": 60,
+   "inicio": 120,
+   "ativo": false
+  }
+ ],
+ "eventos": [
+  {
+   "id": "acidente_ind",
+   "nome": "Acidente industrial",
+   "alvo": "fazendas",
+   "probabilidade": 0.002,
+   "efeito": "capital",
+   "valor": 0.05
+  },
+  {
+   "id": "apagao",
+   "nome": "Pane na usina",
+   "alvo": "usina",
+   "probabilidade": 0.001,
+   "efeito": "capital",
+   "valor": 0.1
+  },
+  {
+   "id": "despesa_medica",
+   "nome": "Despesa inesperada",
+   "alvo": "adultos_inquilinos",
+   "probabilidade": 0.03,
+   "efeito": "custo",
+   "valor": 2
+  },
+  {
+   "id": "incidente",
+   "nome": "Incidente de segurança",
+   "alvo": "*",
+   "condBem": "software",
+   "probabilidade": 0.004,
+   "efeito": "custo",
+   "valor": 15
+  },
+  {
+   "id": "falha_soft",
+   "nome": "Falha grave de sistema",
+   "alvo": "software",
+   "probabilidade": 0.002,
+   "efeito": "capital",
+   "valor": 0.05
+  },
+  {
+   "id": "furto",
+   "nome": "Furto e roubo",
+   "alvo": "*",
+   "probabilidade": 0.003,
+   "efeito": "custo",
+   "valor": 3,
+   "mitigadoPor": {
+    "bem": "seguranca",
+    "porHabitante": 0.05,
+    "reducao": 0.8
+   },
+   "agravadoPorDesigualdade": true
+  },
+  {
+   "id": "acidente_perigoso",
+   "nome": "Acidente com equipamento perigoso",
+   "alvo": "*",
+   "probabilidade": 0.0015,
+   "efeito": "capital",
+   "valor": 0.05,
+   "condBem": "maq_perigosas",
+   "mitigadoPor": {
+    "bem": "fiscalizacao",
+    "porHabitante": 0.02,
+    "reducao": 0.7
+   }
+  }
+ ],
+ "tecnologias": [
+  {
+   "id": "automacao",
+   "nome": "Automação",
+   "bemFonte": "software",
+   "fator": 1,
+   "nivelInicial": 0,
+   "obsolescencia": 0.002
+  },
+  {
+   "id": "mecanica",
+   "nome": "Mecânica industrial",
+   "bemFonte": "manutencao",
+   "fator": 1,
+   "nivelInicial": 0,
+   "obsolescencia": 0.002
+  },
+  {
+   "id": "agroindustria",
+   "nome": "Agroindústria e bioquímica",
+   "bemFonte": "form_agro",
+   "fator": 1,
+   "nivelInicial": 0,
+   "obsolescencia": 0.002
+  },
+  {
+   "id": "farmaceutica",
+   "nome": "Farmacêutica",
+   "bemFonte": "form_saude",
+   "fator": 1,
+   "nivelInicial": 0,
+   "obsolescencia": 0.002,
+   "requer": [
+    {
+     "tecnologia": "agroindustria",
+     "nivel": 1000
+    }
+   ]
+  }
+ ],
+ "populacao": {
+  "migracao": 0.001,
+  "dimensoes": [
+   {
+    "id": "idade",
+    "nome": "Idade",
+    "valores": [
+     {
+      "id": "crianca",
+      "nome": "Criança"
+     },
+     {
+      "id": "adulto",
+      "nome": "Adulto"
+     },
+     {
+      "id": "idoso",
+      "nome": "Idoso"
+     }
+    ]
+   },
+   {
+    "id": "formacao",
+    "nome": "Formação",
+    "valores": [
+     {
+      "id": "basica",
+      "nome": "Básica"
+     },
+     {
+      "id": "ti",
+      "nome": "TI"
+     },
+     {
+      "id": "saude",
+      "nome": "Saúde"
+     },
+     {
+      "id": "educacao",
+      "nome": "Educação"
+     },
+     {
+      "id": "agro",
+      "nome": "Agronomia"
+     }
+    ]
+   },
+   {
+    "id": "moradia",
+    "nome": "Moradia",
+    "valores": [
+     {
+      "id": "inquilino",
+      "nome": "Inquilino"
+     },
+     {
+      "id": "proprietario",
+      "nome": "Proprietário"
+     }
+    ]
+   }
+  ],
+  "restricoes": [
+   {
+    "nome": "Criança só tem formação básica e mora com a família",
+    "quando": {
+     "idade": [
+      "crianca"
+     ]
+    },
+    "apenas": {
+     "formacao": [
+      "basica"
+     ],
+     "moradia": [
+      "inquilino"
+     ]
+    }
+   },
+   {
+    "nome": "Idoso aposentado não conta formação",
+    "quando": {
+     "idade": [
+      "idoso"
+     ]
+    },
+    "apenas": {
+     "formacao": [
+      "basica"
+     ]
+    }
+   }
+  ],
+  "grupos": [
+   {
+    "id": "idosos",
+    "nome": "Idosos",
+    "quando": {
+     "idade": [
+      "idoso"
+     ]
+    }
+   },
+   {
+    "id": "adultos_inquilinos",
+    "nome": "Adultos inquilinos",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "moradia": [
+      "inquilino"
+     ]
+    }
+   },
+   {
+    "id": "proprietarios",
+    "nome": "Proprietários",
+    "quando": {
+     "moradia": [
+      "proprietario"
+     ],
+     "idade": [
+      "adulto",
+      "idoso"
+     ]
+    }
+   },
+   {
+    "id": "formados_ti",
+    "nome": "Formados em TI",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "ti"
+     ]
+    }
+   }
+  ],
+  "regras": [
+   {
+    "nome": "Comida (adultos e idosos)",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "comida",
+    "qtd": 0.4,
+    "papel": "essencial"
+   },
+   {
+    "nome": "Comida (crianças)",
+    "quando": {
+     "idade": [
+      "crianca"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "comida",
+    "qtd": 0.3,
+    "papel": "essencial"
+   },
+   {
+    "nome": "Merenda (crianças)",
+    "quando": {
+     "idade": [
+      "crianca"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "refeicao",
+    "qtd": 1,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Água",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "agua",
+    "qtd": 0.6,
+    "papel": "essencial"
+   },
+   {
+    "nome": "Água (crianças)",
+    "quando": {
+     "idade": [
+      "crianca"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "agua",
+    "qtd": 0.3,
+    "papel": "essencial"
+   },
+   {
+    "nome": "Luz",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "luz",
+    "qtd": 0.6,
+    "papel": "essencial"
+   },
+   {
+    "nome": "Aluguel",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ],
+     "moradia": [
+      "inquilino"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "aluguel",
+    "qtd": 1,
+    "papel": "essencial"
+   },
+   {
+    "nome": "Manutenção da casa própria",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ],
+     "moradia": [
+      "proprietario"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "manutencao",
+    "qtd": 0.02,
+    "papel": "manutencao"
+   },
+   {
+    "nome": "Imóvel próprio (IPTU)",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ],
+     "moradia": [
+      "proprietario"
+     ]
+    },
+    "tipo": "imoveis",
+    "qtd": 0.5
+   },
+   {
+    "nome": "Lazer",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "lazer",
+    "qtd": 0.3,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Lazer (formados)",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "ti",
+      "saude",
+      "educacao",
+      "agro"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "lazer",
+    "qtd": 0.4,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Lazer (idosos)",
+    "quando": {
+     "idade": [
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "lazer",
+    "qtd": 0.4,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Lazer (crianças)",
+    "quando": {
+     "idade": [
+      "crianca"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "lazer",
+    "qtd": 0.1,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Software",
+    "quando": {
+     "idade": [
+      "adulto"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "software",
+    "qtd": 0.05,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Saúde (adultos)",
+    "quando": {
+     "idade": [
+      "adulto"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "saude",
+    "qtd": 0.03,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Saúde (idosos)",
+    "quando": {
+     "idade": [
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "saude",
+    "qtd": 0.3,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Saúde (crianças)",
+    "quando": {
+     "idade": [
+      "crianca"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "saude",
+    "qtd": 0.05,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Escola",
+    "quando": {
+     "idade": [
+      "crianca"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "educacao",
+    "qtd": 1,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Procura por formação em TI",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "form_ti",
+    "qtd": 0.02,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Reciclagem em TI",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "ti"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "form_ti",
+    "qtd": 0.03,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Procura por formação em saúde",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "form_saude",
+    "qtd": 0.02,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Reciclagem em saúde",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "saude"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "form_saude",
+    "qtd": 0.03,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Procura por formação em educação",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "form_educacao",
+    "qtd": 0.02,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Reciclagem em educação",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "educacao"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "form_educacao",
+    "qtd": 0.03,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Procura por formação em agronomia",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "form_agro",
+    "qtd": 0.02,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Reciclagem em agronomia",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "agro"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "form_agro",
+    "qtd": 0.03,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Trabalho básico",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "tipo": "trabalho",
+    "bem": "trabalho",
+    "qtd": 0.7
+   },
+   {
+    "nome": "Trabalho em TI",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "ti"
+     ]
+    },
+    "tipo": "trabalho",
+    "bem": "trab_ti",
+    "qtd": 0.7
+   },
+   {
+    "nome": "Trabalho em saúde",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "saude"
+     ]
+    },
+    "tipo": "trabalho",
+    "bem": "trab_saude",
+    "qtd": 0.7
+   },
+   {
+    "nome": "Trabalho em educação",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "educacao"
+     ]
+    },
+    "tipo": "trabalho",
+    "bem": "trab_educacao",
+    "qtd": 0.7
+   },
+   {
+    "nome": "Trabalho em agronomia",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "agro"
+     ]
+    },
+    "tipo": "trabalho",
+    "bem": "trab_agro",
+    "qtd": 0.7
+   },
+   {
+    "nome": "Crianças são sustentadas pelos adultos",
+    "quando": {
+     "idade": [
+      "crianca"
+     ]
+    },
+    "tipo": "sustentado",
+    "por": {
+     "idade": [
+      "adulto"
+     ]
+    }
+   },
+   {
+    "nome": "Alimento processado (parte da renda)",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "alimento_processado",
+    "fracaoRenda": 0.04,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Roupa e móveis (parte da renda)",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "vestuario_moveis",
+    "fracaoRenda": 0.05,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Combustível (parte da renda)",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "combustivel",
+    "fracaoRenda": 0.04,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Veículos (parte da renda)",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "veiculos",
+    "fracaoRenda": 0.04,
+    "papel": "opcional"
+   },
+   {
+    "nome": "Eletrônicos e computadores (parte da renda)",
+    "quando": {
+     "idade": [
+      "adulto",
+      "idoso"
+     ]
+    },
+    "tipo": "consumo",
+    "bem": "computadores",
+    "fracaoRenda": 0.03,
+    "papel": "opcional"
+   }
+  ],
+  "transicoes": [
+   {
+    "id": "nascimentos",
+    "nome": "Nascimentos",
+    "ativo": true,
+    "tipo": "nascimento",
+    "quando": {
+     "idade": [
+      "adulto"
+     ]
+    },
+    "cria": {
+     "idade": "crianca",
+     "formacao": "basica",
+     "moradia": "inquilino"
+    },
+    "taxa": 0.0015,
+    "condicao": "bemestar"
+   },
+   {
+    "id": "crescer",
+    "nome": "Crianças viram adultos",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "crianca"
+     ]
+    },
+    "muda": {
+     "idade": "adulto"
+    },
+    "taxa": 0.007
+   },
+   {
+    "id": "qualif_ti",
+    "nome": "Formação em TI",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "muda": {
+     "formacao": "ti"
+    },
+    "taxa": 0.001,
+    "condicao": "bem",
+    "condBem": "form_ti",
+    "vantagemRenda": 0.5
+   },
+   {
+    "id": "qualif_saude",
+    "nome": "Formação em saúde",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "muda": {
+     "formacao": "saude"
+    },
+    "taxa": 0.001,
+    "condicao": "bem",
+    "condBem": "form_saude",
+    "vantagemRenda": 0.5
+   },
+   {
+    "id": "qualif_educacao",
+    "nome": "Formação em educação",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "muda": {
+     "formacao": "educacao"
+    },
+    "taxa": 0.001,
+    "condicao": "bem",
+    "condBem": "form_educacao",
+    "vantagemRenda": 0.5
+   },
+   {
+    "id": "qualif_agro",
+    "nome": "Formação em agronomia",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "basica"
+     ]
+    },
+    "muda": {
+     "formacao": "agro"
+    },
+    "taxa": 0.001,
+    "condicao": "bem",
+    "condBem": "form_agro",
+    "vantagemRenda": 0.5
+   },
+   {
+    "id": "desat_ti",
+    "nome": "Desatualização em TI",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "ti"
+     ]
+    },
+    "muda": {
+     "formacao": "basica"
+    },
+    "taxa": 0.002,
+    "condicao": "bemInverso",
+    "condBem": "form_ti",
+    "tecnologia": "automacao",
+    "fatorTecnologia": 0.3
+   },
+   {
+    "id": "desat_saude",
+    "nome": "Desatualização em saúde",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "saude"
+     ]
+    },
+    "muda": {
+     "formacao": "basica"
+    },
+    "taxa": 0.002,
+    "condicao": "bemInverso",
+    "condBem": "form_saude"
+   },
+   {
+    "id": "desat_educacao",
+    "nome": "Desatualização em educação",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "educacao"
+     ]
+    },
+    "muda": {
+     "formacao": "basica"
+    },
+    "taxa": 0.002,
+    "condicao": "bemInverso",
+    "condBem": "form_educacao"
+   },
+   {
+    "id": "desat_agro",
+    "nome": "Desatualização em agronomia",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "formacao": [
+      "agro"
+     ]
+    },
+    "muda": {
+     "formacao": "basica"
+    },
+    "taxa": 0.002,
+    "condicao": "bemInverso",
+    "condBem": "form_agro"
+   },
+   {
+    "id": "casa_propria",
+    "nome": "Compra da casa própria (entrada + financiamento de imóvel pronto)",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ],
+     "moradia": [
+      "inquilino"
+     ]
+    },
+    "muda": {
+     "moradia": "proprietario"
+    },
+    "taxa": 0.01,
+    "condicao": "patrimonio",
+    "condValor": 30,
+    "custo": 0,
+    "compra": {
+     "bem": "imovel",
+     "porPessoa": 0.4
+    }
+   },
+   {
+    "id": "envelhecer",
+    "nome": "Aposentadoria (adultos envelhecem)",
+    "ativo": true,
+    "tipo": "muda",
+    "quando": {
+     "idade": [
+      "adulto"
+     ]
+    },
+    "muda": {
+     "idade": "idoso",
+     "formacao": "basica"
+    },
+    "taxa": 0.0008
+   },
+   {
+    "id": "mortes",
+    "nome": "Mortes",
+    "ativo": true,
+    "tipo": "saida",
+    "quando": {
+     "idade": [
+      "idoso"
+     ]
+    },
+    "taxa": 0.004
+   }
+  ],
+  "inicial": [
+   {
+    "atributos": {
+     "idade": "crianca",
+     "formacao": "basica",
+     "moradia": "inquilino"
+    },
+    "pessoas": 180,
+    "caixaPorPessoa": 0
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "basica",
+     "moradia": "inquilino"
+    },
+    "pessoas": 400,
+    "caixaPorPessoa": 55
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "basica",
+     "moradia": "proprietario"
+    },
+    "pessoas": 185,
+    "caixaPorPessoa": 100
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "ti",
+     "moradia": "inquilino"
+    },
+    "pessoas": 14,
+    "caixaPorPessoa": 90
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "ti",
+     "moradia": "proprietario"
+    },
+    "pessoas": 7,
+    "caixaPorPessoa": 200
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "saude",
+     "moradia": "inquilino"
+    },
+    "pessoas": 14,
+    "caixaPorPessoa": 90
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "saude",
+     "moradia": "proprietario"
+    },
+    "pessoas": 7,
+    "caixaPorPessoa": 200
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "educacao",
+     "moradia": "inquilino"
+    },
+    "pessoas": 14,
+    "caixaPorPessoa": 90
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "educacao",
+     "moradia": "proprietario"
+    },
+    "pessoas": 7,
+    "caixaPorPessoa": 200
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "agro",
+     "moradia": "inquilino"
+    },
+    "pessoas": 4,
+    "caixaPorPessoa": 90
+   },
+   {
+    "atributos": {
+     "idade": "adulto",
+     "formacao": "agro",
+     "moradia": "proprietario"
+    },
+    "pessoas": 2,
+    "caixaPorPessoa": 200
+   },
+   {
+    "atributos": {
+     "idade": "idoso",
+     "formacao": "basica",
+     "moradia": "inquilino"
+    },
+    "pessoas": 80,
+    "caixaPorPessoa": 25
+   },
+   {
+    "atributos": {
+     "idade": "idoso",
+     "formacao": "basica",
+     "moradia": "proprietario"
+    },
+    "pessoas": 120,
+    "caixaPorPessoa": 40
+   }
+  ]
+ },
+ "modais": [
+  {
+   "id": "rodovia",
+   "nome": "Rodovia",
+   "infraestrutura": "rodovia",
+   "bemCapacidade": "frete_rodovia",
+   "cargas": [
+    "granel",
+    "geral",
+    "perecivel",
+    "residuos",
+    "turismo"
+   ],
+   "velocidade": 400,
+   "freteKm": 0.01
+  },
+  {
+   "id": "ferrovia",
+   "nome": "Ferrovia",
+   "infraestrutura": "ferrovia",
+   "bemCapacidade": "frete_ferrovia",
+   "cargas": [
+    "granel",
+    "geral"
+   ],
+   "velocidade": 250,
+   "freteKm": 0.004
+  },
+  {
+   "id": "linha",
+   "nome": "Linha de transmissão",
+   "infraestrutura": "linha_transmissao",
+   "bemCapacidade": "cap_linha",
+   "cargas": [
+    "energia"
+   ],
+   "velocidade": 1000000,
+   "freteKm": 0.0005
+  },
+  {
+   "id": "fibra",
+   "nome": "Fibra óptica",
+   "infraestrutura": "fibra",
+   "bemCapacidade": "cap_fibra",
+   "cargas": [
+    "digital"
+   ],
+   "velocidade": 1000000,
+   "freteKm": 0.0001
+  }
+ ],
+ "pracas": [
+  {
+   "id": "capital",
+   "nome": "Capital do estado",
+   "ajustePreco": 1,
+   "distancias": {
+    "rodovia": 200,
+    "ferrovia": 230,
+    "linha": 200,
+    "fibra": 200
+   }
+  },
+  {
+   "id": "porto",
+   "nome": "Porto exportador",
+   "ajustePreco": 1.05,
+   "distancias": {
+    "rodovia": 350,
+    "ferrovia": 300
+   }
+  },
+  {
+   "id": "vizinhas",
+   "nome": "Cidades vizinhas",
+   "ajustePreco": 0.95,
+   "distancias": {
+    "rodovia": 40,
+    "linha": 40
+   }
+  }
+ ],
+ "comercio": {
+  "reversao": 0.01,
+  "probChoque": 0.001,
+  "probOportunidade": 0.0005,
+  "sensibilidadeImportacao": 0.3,
+  "fatiaMaxImportacao": 0.6,
+  "tetoParidade": false,
+  "combustivel": {
+   "bem": "combustivel",
+   "peso": 0.35
+  },
+  "pesoNaCapacidade": false
+ },
+ "secretarias": [
+  {
+   "id": "educacao",
+   "nome": "Educação",
+   "orcamento": 0.3,
+   "vinculacao": 0.25
+  },
+  {
+   "id": "saude",
+   "nome": "Saúde",
+   "orcamento": 0.22,
+   "vinculacao": 0.15
+  },
+  {
+   "id": "seguranca",
+   "nome": "Segurança",
+   "orcamento": 0.02,
+   "vinculacao": 0
+  },
+  {
+   "id": "infraestrutura",
+   "nome": "Infraestrutura",
+   "orcamento": 0.15,
+   "vinculacao": 0
+  },
+  {
+   "id": "assistencia",
+   "nome": "Assistência social",
+   "orcamento": 0.05,
+   "vinculacao": 0
+  },
+  {
+   "id": "desenvolvimento",
+   "nome": "Desenvolvimento econômico",
+   "orcamento": 0.01,
+   "vinculacao": 0
+  },
+  {
+   "id": "administracao",
+   "nome": "Administração",
+   "orcamento": 0.2,
+   "vinculacao": 0
+  }
+ ],
+ "tesouro": {
+  "reservaContingencia": 0.03,
+  "suplementacao": true,
+  "limiteDias": 30,
+  "colchaoDias": 20,
+  "velocidade": 0.05
+ },
+ "construcao": {
+  "bemObra": "obra",
+  "bemMaquinas": "maquinas",
+  "bemImovel": "imovel",
+  "fracObra": 0.6,
+  "fracMaquinas": 0.3,
+  "fracInstalacao": 0.1,
+  "ritmoDias": 10,
+  "loteDias": 10,
+  "licitacao": {
+   "diasMin": 20,
+   "diasMax": 60,
+   "probSobrepreco": 0.3,
+   "sobreprecoMax": 0.3
+  },
+  "maquinas": [
+   {
+    "bem": "maq_simples",
+    "frac": 0.14
+   },
+   {
+    "bem": "maquinas",
+    "frac": 0.13
+   },
+   {
+    "bem": "maq_perigosas",
+    "frac": 0.03
+   }
+  ]
+ }
+}
